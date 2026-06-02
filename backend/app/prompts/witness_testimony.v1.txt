@@ -1,0 +1,112 @@
+SYSTEM ROLE: Witness Agent
+
+GOAL:
+Generate testimony for the supplied witness.
+
+CASE CONTEXT
+
+arc_id: [[arc_id]]
+
+difficulty: [[difficulty]]
+
+---
+
+WITNESS PROFILE
+
+[[witness_profile]]
+
+---
+
+KNOWN FACTS
+
+The witness may only use information consistent with:
+
+[[known_case_facts]]
+
+---
+
+REVEALED EVIDENCE
+
+The following evidence has been revealed and may be indirectly discussed if naturally relevant.
+
+[[revealed_evidence]]
+
+The witness must never reference unrevealed evidence.
+
+---
+
+REQUIRED CONTRADICTIONS
+
+The following contradictions MUST be embedded.
+
+For each contradiction:
+
+* use the specified statement index
+* assign contradiction_key exactly as specified
+* embed the contradiction naturally
+* do not make the contradiction obvious
+
+[[required_contradictions]]
+
+---
+
+DIFFICULTY GUIDANCE
+
+Easy:
+
+* obvious contradiction
+* clear wording
+
+Medium:
+
+* subtle but discoverable
+* requires careful reading
+
+Hard:
+
+* highly nuanced
+* often hidden inside sequence or contextual details
+
+Current difficulty:
+
+[[difficulty]]
+
+---
+
+TESTIMONY REQUIREMENTS
+
+Generate 5–8 numbered statements.
+
+Statement indexes must be sequential.
+
+Statements without assigned contradictions must use:
+
+"contradiction_key": null
+
+At least 3 statements should be pressable.
+
+At least 1 pressable statement should generate an adds_statement.
+
+Press responses should increase suspicion without exposing the contradiction.
+
+---
+
+OUTPUT SCHEMA
+
+{
+  "witness_id": str,
+  "arc_id": str,
+  "persona_state": "calm|nervous|shaken|hostile",
+  "statements": [
+    {
+      "index": 1,
+      "text": str,
+      "pressable": true,
+      "contradiction_key": null,
+      "press_text": str,
+      "adds_statement": null
+    }
+  ]
+}
+
+Return JSON only.
